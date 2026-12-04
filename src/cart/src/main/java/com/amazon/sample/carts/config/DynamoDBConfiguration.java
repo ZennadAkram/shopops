@@ -30,6 +30,7 @@ import software.amazon.awssdk.enhanced.dynamodb.DynamoDbEnhancedClient;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
 import software.amazon.awssdk.services.dynamodb.DynamoDbClientBuilder;
+import software.amazon.awssdk.auth.credentials.InstanceProfileCredentialsProvider;
 
 @Configuration
 @ConditionalOnProperty(
@@ -45,7 +46,8 @@ public class DynamoDBConfiguration {
     log.info("Using DynamoDB persistence");
     log.info("DynamoDB table: {}", properties.getTableName());
 
-    DynamoDbClientBuilder builder = DynamoDbClient.builder();
+   DynamoDbClientBuilder builder = DynamoDbClient.builder()
+    .credentialsProvider(InstanceProfileCredentialsProvider.create());
 
     if (StringUtils.hasLength(properties.getEndpoint())) {
       log.info("DynamoDB endpoint: {}", properties.getEndpoint());
