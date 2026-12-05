@@ -38,10 +38,15 @@ pipeline {
         }
 
         stage('Trivy Scan') {
-            steps {
-                sh 'trivy image --severity HIGH,CRITICAL "$IMAGE"'
-            }
-        }
+    steps {
+        sh '''
+            export TMPDIR=/var/tmp
+            echo "Trivy temporary directory:"
+            df -h /var/tmp
+            trivy image --severity HIGH,CRITICAL "$IMAGE"
+        '''
+    }
+}
 
         stage('Push to ECR') {
             steps {
