@@ -33,7 +33,7 @@ pipeline {
                     env.CONTAINER = config[params.SERVICE].container
                     env.IMAGE = "${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/retail-${params.SERVICE}:${BUILD_NUMBER}"
                 }
-                sh 'docker build -t "$IMAGE" "src/$SERVICE"'
+                sh 'docker build -t "$IMAGE" -f "src/$SERVICE/Dockerfile" "src/$SERVICE"'
             }
         }
 
